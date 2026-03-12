@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <script src="https://static.line-scdn.net/liff/edge/2.1/sdk.js"></script>
+    <title>Kick Page</title>
+  </head>
+  <body>
+     <h1>各チェネルへの入り口</h1>
+     <p>OS : <span id="os"></div></p>
+     <p>Browser : <span id="browser"></div></p>
+     <br/>
+     
+     <h1>猫缶</h1>
+     <a class="deeplink" href="line://app/2008528173-Q0Ppe5X7">[ディープリンク] 猫鯖缶_ログイン</a><br/>
+     <a class="liffurl" href="https://liff.line.me/2008528173-Q0Ppe5X7">[LIFF URL] 猫鯖缶_ログイン</a><br/>
+     <a class="liffurl" href="https://miniapp.line.me/2008528173-Q0Ppe5X7">[LIFF URL] 猫鯖缶_ログイン</a><br/>
+     <a class="deeplink" href="line://app/2008538289-PYYp8BDr">[ディープリンク] 猫鯖缶_ミニアプリ(開発者用)</a><br/>
+     <a class="liffurl"  href="https://liff.line.me/2008538289-PYYp8BDr">[LIFF URL] 猫鯖缶_ミニアプリ(開発者用)</a><br/>
+     <a class="liffurl"  href="https://miniapp.line.me/2008538289-PYYp8BDr">[MINIAPP URL] 猫鯖缶_ミニアプリ(開発者用)</a><br/>
+     <a class="deeplink" href="line://app/2008538290-YGmrV9N2">[ディープリンク] 猫鯖缶_ミニアプリ(審査用></a><br/>
+     <a class="deeplink" href="line://app/2008538291-G26m3rON">[ディープリンク] 猫鯖缶_ミニアプリ(本番用)</a><br/>
+     <br/>
+     
+     <h1>API確認</h1>
+     <a class="deeplink" href="line://app/2008528173-5R3vq0Lm">[ディープリンク] 猫鮒缶_ログイン</a><br/>
+     <a class="deeplink" href="line://app/2008650780-KnxwEOea">[ディープリンク] 猫鮒缶_ミニアプリ(API確認)</a><br/><br/>
+     <a class="endpoint"  href="https://supervnyan-debug.github.io/lesson_lineminiapp/api_check.html">[URL] 猫鮒缶_ミニアプリ(URL)</a><br/>
+     <br/>
+     
+     <style>
+       .disabled-link {
+         pointer-events: none;
+         color: gray !important;
+         cursor: default;
+         text-decoration: none;
+       }
+     </style>
+     
+     <script>
+       function fitBrowser() {
+         const osType = liff.getOS();
+         const isLiffBrowse = liff.isInClient();
+         
+         document.getElementById('os').innerText = osType == "ios"? "ios": "ios以外";
+         document.getElementById('browser').innerText = isLiffBrowse? "LIFFブラウザ": "LIFFブラウザ以外(LINEアプリ以外）";
+       
+         if (!isLiffBrowse && osType != "ios")
+         {
+           const dlinks = document.querySelectorAll('a.deeplink');
+           dlinks.forEach(link => {
+             link.classList.add('disabled-link');
+           });
+         }
+       }
+       
+       fitBrowser();
+     </script>
+  </body>
+</html>
